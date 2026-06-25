@@ -1,0 +1,12 @@
+diff --git a/es/components/select/src/useSelect.mjs b/es/components/select/src/useSelect.mjs
+--- a/es/components/select/src/useSelect.mjs
++++ b/es/components/select/src/useSelect.mjs
+@@ -254,6 +254,6 @@
+ 	const resetSelectionWidth = () => {
+-		states.selectionWidth = Number.parseFloat(window.getComputedStyle(selectionRef.value).width);
++		states.selectionWidth = selectionRef.value ? Number.parseFloat(window.getComputedStyle(selectionRef.value).width) || 0 : 0;
+ 	};
+ 	const resetCollapseItemWidth = () => {
+-		states.collapseItemWidth = collapseItemRef.value.getBoundingClientRect().width;
++		states.collapseItemWidth = collapseItemRef.value?.getBoundingClientRect()?.width ?? 0;
+ 	};

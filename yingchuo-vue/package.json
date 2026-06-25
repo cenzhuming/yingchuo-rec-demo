@@ -1,0 +1,27 @@
+{
+  "name": "yingchuo-vue",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "postinstall": "patch-package",
+    "dev": "vite",
+    "dev:demo": "vite --host 127.0.0.1 --port 5176 --strictPort",
+    "dev:lan": "vite --host 0.0.0.0 --port 5176 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "element-plus": "^2.14.1",
+    "pinia": "^3.0.3",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "vue": "^3.5.35",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.7",
+    "patch-package": "^8.0.1",
+    "vite": "^8.0.16"
+  }
+}

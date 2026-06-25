@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盈绰招聘流程与角色分工</title>
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --card-bg: #fff;
+    --primary: #2b5cf5;
+    --primary-light: #eef2ff;
+    --success: #10b981;
+    --success-light: #ecfdf5;
+    --warning: #f59e0b;
+    --warning-light: #fffbeb;
+    --danger: #ef4444;
+    --danger-light: #fef2f2;
+    --purple: #8b5cf6;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --border: #e2e8f0;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 6px rgba(0,0,0,.05), 0 2px 4px rgba(0,0,0,.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2b5cf5 50%, #6366f1 100%);
+    padding: 48px 0 40px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: 10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,.04) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+  }
+  .header .subtitle {
+    margin-top: 8px;
+    font-size: 15px;
+    opacity: .8;
+    font-weight: 400;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  /* Section */
+  .section {
+    margin-top: 28px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    padding-left: 14px;
+    border-left: 4px solid var(--primary);
+    line-height: 1.3;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    background: #f8fafc;
+    text-align: left;
+    padding: 14px 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 13px;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:hover { background: #fafbfc; }
+  tbody td:first-child { font-weight: 600; white-space: nowrap; }
+
+  /* Role Grid */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .role-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    border-top: 3px solid var(--primary);
+    transition: box-shadow .2s;
+  }
+  .role-card:hover { box-shadow: var(--shadow-md); }
+  .role-card.amber  { border-top-color: var(--warning); }
+  .role-card.green  { border-top-color: var(--success); }
+  .role-card.purple { border-top-color: var(--purple); }
+  .role-card.slate  { border-top-color: #64748b; }
+  .role-card.red    { border-top-color: var(--danger); }
+
+  .role-card .role-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .role-card .role-icon.blue   { background: var(--primary-light); color: var(--primary); }
+  .role-card .role-icon.amber  { background: var(--warning-light); color: var(--warning); }
+  .role-card .role-icon.green  { background: var(--success-light); color: var(--success); }
+  .role-card .role-icon.purple { background: var(--purple-light); color: var(--purple); }
+  .role-card .role-icon.slate  { background: #f1f5f9; color: #64748b; }
+  .role-card .role-icon.red    { background: var(--danger-light); color: var(--danger); }
+
+  .role-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .role-card .role-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+  .role-card ul {
+    list-style: none;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .role-card ul li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+  }
+  .role-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+  .role-card.amber  ul li::before { background: var(--warning); }
+  .role-card.green  ul li::before { background: var(--success); }
+  .role-card.purple ul li::before { background: var(--purple); }
+  .role-card.slate  ul li::before { background: #64748b; }
+  .role-card.red    ul li::before { background: var(--danger); }
+
+  /* Checkpoints */
+  .checkpoint-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 12px;
+  }
+  .checkpoint-item {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-left: 4px solid var(--danger);
+  }
+  .checkpoint-item .cp-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--danger-light);
+    color: var(--danger);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .checkpoint-item .cp-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Step Timeline */
+  .step-timeline {
+    padding: 8px 0;
+  }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    position: relative;
+  }
+  .step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 48px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .step-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    z-index: 1;
+    position: relative;
+  }
+  .step-num.review { background: var(--warning-light); color: #92400e; }
+  .step-num.decision { background: #fef2f2; color: #991b1b; }
+  .step-num.vendor { background: #f5f3ff; color: #6d28d9; }
+  .step-num.done { background: var(--success-light); color: #065f46; }
+  .step-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .step-body .step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .step-body .step-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+  .step-body .step-roles {
+    font-size: 12px;
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .step-badge.from { background: #eef2ff; color: #2b5cf5; }
+  .step-badge.to   { background: #ecfdf5; color: #065f46; }
+  .step-badge.both { background: #f5f3ff; color: #6d28d9; }
+
+  .step-phase {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    padding: 10px 20px;
+    margin: 24px -24px 16px -24px;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2b5cf5 100%);
+    border-radius: 0;
+    position: relative;
+  }
+  .step-phase:first-child { margin-top: -28px; }
+  .step-last-in-phase::after { display: none !important; }
+
+  .step-branch {
+    margin: 4px 0 4px 56px;
+    padding: 10px 16px;
+    background: #fefce8;
+    border: 1px dashed #f59e0b;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: #92400e;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .step-branch .branch-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .branch-arrow {
+    color: #f59e0b;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tag-blue   { background: var(--primary-light); color: var(--primary); }
+  .tag-green  { background: var(--success-light); color: #065f46; }
+  .tag-purple { background: var(--purple-light); color: #5b21b6; }
+  .tag-amber  { background: var(--warning-light); color: #92400e; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  @media (max-width: 768px) {
+    .header h1 { font-size: 24px; }
+    .role-grid, .checkpoint-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <h1>盈绰招聘流程与角色分工</h1>
+    <p class="subtitle">端到端招聘链路 · 角色协作关系 · 关键控制节点</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ========== 2. 招聘流程详细说明 ========== -->
+  <div class="section">
+    <h2 class="section-title">招聘流程详细说明</h2>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:6px;line-height:1.6;">覆盖从需求发起到离场/人力外包结算的完整招聘链路，中间定薪步骤涉及 <b>用人部门、公司HR、人力外包公司（仁联/薪班班）、用人部门领导</b> 多方协同。</p>
+    <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;line-height:1.6;">其中，仁联/薪班班为人力外包公司。</p>
+    <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;line-height:1.6;">说明：AI 简历评估属于二期规划能力；月度结算属于金蝶人事系统功能，请款支付属于财务系统功能。</p>
+    <div class="card" style="padding: 28px 24px;">
+
+      <div class="step-timeline">
+
+        <!-- ===== 面试前阶段 ===== -->
+        <div class="step-phase">◈ 面试相关</div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#e0f2fe;color:#0369a1;">1</div>
+          <div class="step-body">
+            <div class="step-title">需求发起</div>
+            <div class="step-desc">用人部门需求提出人/招聘负责人发起招聘需求（岗位名称、需求人数、部门、工作地点、建议薪资范围、JD，用工形式偏好：正编/人力外包）；由用人部门领导确认无误后，再提交给公司HR</div>
+            <div class="step-branch">
+              <div class="branch-item"><span class="branch-arrow">→</span><span>公司HR在招聘网站发布招聘需求</span></div>
+              <div class="branch-item"><span class="branch-arrow">→</span><span>公司HR将招聘需求同步给外包单位（仁联/薪班班）</span></div>
+            </div>
+            <div class="step-roles">
+              <span class="step-badge from">需求提出人 / 招聘负责人</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge both">用人部门领导</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">公司HR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#e0f2fe;color:#0369a1;">2</div>
+          <div class="step-body">
+            <div class="step-title">简历搜寻与初筛入库</div>
+            <div class="step-desc">用人部门招聘负责人接收招聘网站投递简历；外包单位（仁联等）推荐简历给到用人部门需求提出人（提出招聘需求的人）；用人部门侧统一进行初筛后录入系统，绑定对应招聘需求</div>
+            <div class="step-roles">
+              <span class="step-badge both">用人部门招聘负责人</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#e0f2fe;color:#0369a1;">3</div>
+          <div class="step-body">
+            <div class="step-title">面试推进（一面/复试/多轮）</div>
+            <div class="step-desc">用人部门安排排期，面试官执行面试并产出结构化反馈（通过/不通过、风险点、建议追问）</div>
+            <div class="step-roles">
+              <span class="step-badge from">用人部门</span>
+              <span style="color:#94a3b8;font-size:14px;">+</span>
+              <span class="step-badge to">面试官</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item step-last-in-phase">
+          <div class="step-num" style="background:#dcfce7;color:#065f46;">4</div>
+          <div class="step-body">
+            <div class="step-title">面试通过 → 内部确认并分流</div>
+            <div class="step-desc">用人部门确认候选人面试通过，并明确用工形式、建议薪资、建议职级等信息，进入定薪阶段</div>
+            <div class="step-roles">
+              <span class="step-badge both">用人部门</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 定薪协同阶段 ===== -->
+        <div class="step-phase">◈ 定薪协同</div>
+
+        <div class="step-item">
+          <div class="step-num">⑤</div>
+          <div class="step-body">
+            <div class="step-title">面试通过通知</div>
+            <div class="step-desc">用人部门将候选人面试通过结果、用工形式、建议薪资、建议职级等信息同步给公司HR</div>
+            <div class="step-roles">
+              <span class="step-badge from">用人部门</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">公司HR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">⑥</div>
+          <div class="step-body">
+            <div class="step-title">通知收集薪资流水</div>
+            <div class="step-desc">公司HR通知仁联/薪班班，收集候选人的薪资流水材料</div>
+            <div class="step-roles">
+              <span class="step-badge from">公司HR</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">仁联/薪班班</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">⑦</div>
+          <div class="step-body">
+            <div class="step-title">提交薪资流水 &amp; 启动定薪</div>
+            <div class="step-desc">仁联/薪班班收集完成后提交薪资流水 → 公司HR收到后启动定薪流程</div>
+            <div class="step-roles">
+              <span class="step-badge from">仁联/薪班班</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">公司HR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">⑧</div>
+          <div class="step-body">
+            <div class="step-title">公司HR确定薪资</div>
+            <div class="step-desc">公司HR 根据薪资流水等材料，确定薪资方案</div>
+            <div class="step-roles">
+              <span class="step-badge both">公司HR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num review">⑨</div>
+          <div class="step-body">
+            <div class="step-title">上报确认谈薪基准</div>
+            <div class="step-desc">用人部门领导确认谈薪基准</div>
+            <div class="step-roles">
+              <span class="step-badge from">公司HR</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">用人部门领导</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num vendor">⑩</div>
+          <div class="step-body">
+            <div class="step-title">谈薪</div>
+            <div class="step-desc">外包路径下，由仁联/薪班班与候选人进行薪资沟通谈判；正编路径下，由公司HR推进谈薪</div>
+            <div class="step-roles">
+              <span class="step-badge from">仁联/薪班班 / 公司HR</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">候选人</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num decision">⑪</div>
+          <div class="step-body">
+            <div class="step-title">候选人确认是否接受</div>
+            <div class="step-desc">候选人在完成定薪/谈薪后，确认是否接受录用；接受后再进入入职资料收集，不接受则流程结束或退回重议</div>
+            <div class="step-roles">
+              <span class="step-badge from">候选人</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">公司HR / 仁联/薪班班</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item step-last-in-phase">
+          <div class="step-num done">⑫</div>
+          <div class="step-body">
+            <div class="step-title">收集入职资料</div>
+            <div class="step-desc">候选人确认接受后，进入收集人选入职资料的环节</div>
+            <div style="margin-top:10px;padding:12px 16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:13px;line-height:1.8;">
+              <div style="font-weight:700;color:#065f46;margin-bottom:6px;">📋 入职资料清单：</div>
+              <div style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding-left:4px;">
+                <span style="color:#059669;font-weight:700;">1.</span><span>入职信息表（附件模板）</span>
+                <span style="color:#059669;font-weight:700;">2.</span><span>证件照</span>
+                <span style="color:#059669;font-weight:700;">3.</span><span>简历</span>
+                <span style="color:#059669;font-weight:700;">4.</span><span>户口本户主页+本人页（请整理在一个文档）</span>
+                <span style="color:#059669;font-weight:700;">5.</span><span>身份证正反面（请整理在一个文档）</span>
+                <span style="color:#059669;font-weight:700;">6.</span><span>毕业证（第一学历及最高学历均需提供）</span>
+                <span style="color:#059669;font-weight:700;">7.</span><span>学位证</span>
+                <span style="color:#059669;font-weight:700;">8.</span><span>离职证明</span>
+                <span style="color:#059669;font-weight:700;">9.</span><span>体检报告（请整理在一个文档）</span>
+              </div>
+              <div style="margin-top:8px;padding:6px 10px;background:#fffbeb;border-radius:6px;font-size:12px;color:#92400e;">
+                <strong>⚠ 整理要求：</strong>以上资料如有多页，均需整理在一个文档提交，文件夹内按序号整理好，以【入职资料-姓名】命名
+              </div>
+            </div>
+            <div class="step-roles">
+              <span class="step-badge both">仁联/薪班班</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 入职后阶段 ===== -->
+        <div class="step-phase">◈ 入职及驻场管理</div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#e0f2fe;color:#0369a1;">⑬</div>
+          <div class="step-body">
+            <div class="step-title">入职办理</div>
+            <div class="step-desc">入职资料审核通过后，公司HR在招聘系统中点击"发起入职"，将候选人信息推送至金蝶人事系统；金蝶人事系统发放入职链接，候选人填写入职信息、确认入职时间</div>
+            <div class="step-roles">
+              <span class="step-badge from">公司HR（招聘系统发起入职）</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">金蝶人事系统（发放入职链接）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#e0f2fe;color:#0369a1;">⑭</div>
+          <div class="step-body">
+            <div class="step-title">门禁申请 + 驻场台账</div>
+            <div class="step-desc">公司HR走 OA 门禁卡申请流程，并将已入职人员更新到驻场人员信息表</div>
+            <div style="margin-top:10px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px;">驻场人员信息表至少包含以下字段：</div>
+              <div style="margin-bottom:8px;padding:6px 10px;background:#fffbeb;border-radius:6px;font-size:11px;color:#92400e;line-height:1.6;">
+                <strong>📌 数据来源说明：</strong>驻场台账由招聘系统统一维护展示，其中<b>人员在职/薪资类数据</b>由金蝶人事系统维护为权威源，招聘系统<b>只读同步</b>，不独立录入；其余字段由招聘系统自有维护。标注 <span style="color:#7c3aed;font-weight:700;">●金蝶</span> 的字段为金蝶同步只读。
+              </div>
+              <div class="table-wrap">
+                <table style="font-size:12px;">
+                  <thead>
+                    <tr>
+                      <th style="padding:8px 10px;">字段</th>
+                      <th style="padding:8px 10px;">说明</th>
+                      <th style="padding:8px 10px;">字段</th>
+                      <th style="padding:8px 10px;">说明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td style="padding:8px 10px;">姓名</td><td style="padding:8px 10px;">驻场人员姓名</td><td style="padding:8px 10px;">岗位</td><td style="padding:8px 10px;">当前岗位名称</td></tr>
+                    <tr><td style="padding:8px 10px;">头像</td><td style="padding:8px 10px;">人员头像或证件照</td><td style="padding:8px 10px;">工作内容</td><td style="padding:8px 10px;">主要工作职责或工作内容</td></tr>
+                    <tr><td style="padding:8px 10px;">税前月薪 <span style="color:#7c3aed;font-size:10px;">●金蝶</span></td><td style="padding:8px 10px;">人员税前月薪标准（金蝶同步只读）</td><td style="padding:8px 10px;">手机</td><td style="padding:8px 10px;">联系电话</td></tr>
+                    <tr><td style="padding:8px 10px;">包干价 <span style="color:#7c3aed;font-size:10px;">●金蝶</span></td><td style="padding:8px 10px;">人力外包人员对应服务包干价（金蝶同步只读）</td><td style="padding:8px 10px;">入职时间 <span style="color:#7c3aed;font-size:10px;">●金蝶</span></td><td style="padding:8px 10px;">实际入职日期（金蝶同步只读）</td></tr>
+                    <tr><td style="padding:8px 10px;">部门</td><td style="padding:8px 10px;">所属部门或业务归属部门</td><td style="padding:8px 10px;">试用期截止时间 <span style="color:#7c3aed;font-size:10px;">●金蝶</span></td><td style="padding:8px 10px;">试用期结束日期（金蝶同步只读）</td></tr>
+                    <tr><td style="padding:8px 10px;">入职状态 <span style="color:#7c3aed;font-size:10px;">●金蝶</span></td><td style="padding:8px 10px;">如待入职、在职、离职等（金蝶同步只读）</td><td style="padding:8px 10px;">离职时间 <span style="color:#7c3aed;font-size:10px;">●金蝶</span></td><td style="padding:8px 10px;">实际离职日期（金蝶同步只读）</td></tr>
+                    <tr><td style="padding:8px 10px;">学历</td><td style="padding:8px 10px;">最高学历</td><td style="padding:8px 10px;">性别</td><td style="padding:8px 10px;">人员性别</td></tr>
+                    <tr><td style="padding:8px 10px;">工作年限</td><td style="padding:8px 10px;">累计工作年限</td><td style="padding:8px 10px;">备注</td><td style="padding:8px 10px;">补充说明信息</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="step-roles">
+              <span class="step-badge from">公司HR</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">OA（外部系统）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#fef2f2;color:#991b1b;">⑮</div>
+          <div class="step-body">
+            <div class="step-title">人员离场</div>
+            <div class="step-desc">在招聘系统中发起离场流程，由招聘系统自动完成两路动作：(1) 同步通知人力外包公司（仁联/薪班班），触发对方走其内部离职流程；(2) 触发我司内部离场流程（后续正式离职数据由金蝶人事系统维护）</div>
+            <div style="margin-top:8px;padding:8px 12px;background:#e0f2fe;border-radius:6px;font-size:12px;color:#0369a1;">
+              <strong>📌 补充说明：</strong>公司HR在招聘系统发起离场后同步更新驻场台账；金蝶人事系统承担后续离职日期、离职结算等正式离职数据的权威维护
+            </div>
+            <div class="step-roles">
+              <span class="step-badge from">公司HR（招聘系统发起离场）</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">仁联/薪班班 / 金蝶人事系统</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#fef2f2;color:#991b1b;">⑯</div>
+          <div class="step-body">
+            <div class="step-title">人选发起离场流程</div>
+            <div class="step-desc">人选在招聘系统发起离场流程，公司HR在招聘系统确认离场；确认后由招聘系统自动同步通知人力外包公司并触发我司内部离场流程</div>
+            <div class="step-roles">
+              <span class="step-badge from">人选（招聘系统发起）</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">公司HR（招聘系统确认）</span>
+            </div>
+            <div style="margin-top:8px;padding:8px 12px;background:#fef2f2;border-radius:6px;font-size:12px;color:#991b1b;">
+              <strong>⚠ 注意：</strong>存在人选没有走离场流程的情况，公司HR需及时在招聘系统代为发起离场
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#fef3c7;color:#92400e;">⑰</div>
+          <div class="step-body">
+            <div class="step-title">月度结算 <span class="tag tag-amber" style="font-size:11px;">仅人力外包</span> <span class="tag tag-purple" style="font-size:11px;">金蝶人事系统</span></div>
+            <div class="step-desc">月度结算属于金蝶人事系统功能，由金蝶人事系统基于在岗人员、服务包干价、在岗天数等数据生成结算依据，再与人力外包公司确认；包干价调整、薪资变动等也均在金蝶人事系统中维护更新</div>
+            <div class="step-roles">
+              <span class="step-badge from">金蝶人事系统 / 公司HR</span>
+              <span style="color:#94a3b8;font-size:14px;">↔</span>
+              <span class="step-badge to">人力外包公司</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#fef3c7;color:#92400e;">⑱</div>
+          <div class="step-body">
+            <div class="step-title">结算请款 <span class="tag tag-amber" style="font-size:11px;">仅人力外包</span> <span class="tag tag-purple" style="font-size:11px;">财务系统</span></div>
+            <div class="step-desc">请款支付属于财务系统功能，由财务系统完成请款审批与付款；结算依据和在岗数据（含包干价）均由金蝶人事系统提供</div>
+            <div style="margin-top:8px;padding:8px 12px;background:#e0f2fe;border-radius:6px;font-size:12px;color:#0369a1;">
+              <strong>📌 补充说明：</strong>需核实结算单的人员数量、在职状态是否和实际一致，确认无误后再进入财务系统审批和付款
+            </div>
+            <div class="step-roles">
+              <span class="step-badge both">财务系统 / 财务及相关领导</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 日常事项 ===== -->
+        <div class="step-phase">◈ 日常事项说明</div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#e0f2fe;color:#0369a1;">①</div>
+          <div class="step-body">
+            <div class="step-title">驻场员工工卡续期</div>
+            <div class="step-desc">驻场员工工卡每半年需申请续期</div>
+            <div class="step-roles">
+              <span class="step-badge both">公司HR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#e0f2fe;color:#0369a1;">②</div>
+          <div class="step-body">
+            <div class="step-title">AI 简历评估 <span class="tag tag-purple" style="font-size:11px;">二期规划</span></div>
+            <div class="step-desc">二期能力：对候选人简历与岗位要求进行匹配度分析，输出匹配度评分、差距项、面试建议问题清单</div>
+            <div class="step-roles">
+              <span class="step-badge both">用人部门（触发）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num" style="background:#e0f2fe;color:#0369a1;">③</div>
+          <div class="step-body">
+            <div class="step-title">驻场员工报销</div>
+            <div class="step-desc">公司HR根据员工的报销资料填写 Excel 表提交给财务审核确认 → 确认无误后，报销资料同步给集团负责结算的人事（林文毅）以及对应的人力外包公司（仁联/薪班班）</div>
+            <div class="step-roles">
+              <span class="step-badge from">公司HR</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">财务</span>
+              <span style="color:#94a3b8;font-size:14px;">→</span>
+              <span class="step-badge to">集团人事（林文毅）</span>
+              <span style="color:#94a3b8;font-size:14px;">、</span>
+              <span class="step-badge to">仁联/薪班班</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<footer class="footer">
+  盈绰招聘业务 · 流程与角色分工
+</footer>
+
+</body>
+</html>
